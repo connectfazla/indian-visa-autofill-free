@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Indian Visa Autofill Free",
+  "version": "1.0.0",
+  "description": "Parse your passport/visa PDF locally and autofill the Indian visa application form. CAPTCHA is entered manually by you.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "scripting", "sidePanel"],
+  "optional_permissions": ["downloads"],
+  "host_permissions": ["https://indianvisa-bangladesh.nic.in/*"],
+  "optional_host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "js": ["content.js"],
+      "matches": ["https://indianvisa-bangladesh.nic.in/*"],
+      "run_at": "document_end"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "web_accessible_resources": [
+    {
+      "matches": ["<all_urls>"],
+      "resources": [
+        "build/pdf.mjs",
+        "build/pdf.worker.mjs",
+        "modal.css",
+        "editor.html",
+        "editor.js",
+        "states-and-districts.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+preview.html
+preview-editor.html
+node_modules/

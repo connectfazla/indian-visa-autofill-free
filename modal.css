@@ -1,0 +1,527 @@
+/* =========================================
+   VISA FORM AUTOFILL - WIDGET & MODAL STYLES
+   ========================================= */
+
+
+:root {
+    --modal-primary: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --modal-primary-hover: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+    --modal-primary-solid: #4f46e5;
+    --modal-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --modal-success-hover: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --modal-success-solid: #10b981;
+    --modal-danger: #ef4444;
+    --modal-warning: #f59e0b;
+    --modal-text-main: #0f172a;
+    --modal-text-sub: #64748b;
+    --modal-border: #e2e8f0;
+    --modal-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+    --modal-shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+    --modal-radius: 16px;
+    --modal-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   1. MODAL CONTAINER & BACKDROP
+   ========================================= */
+#iv-modal-backdrop, #iv-visa-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.45); /* Elegant translucent overlay */
+    backdrop-filter: blur(12px);       /* Smooth high-end backdrop blur */
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 2147483647;              /* Highest possible priority */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: ivFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes ivFadeIn { 
+    from { opacity: 0; backdrop-filter: blur(0px); } 
+    to { opacity: 1; backdrop-filter: blur(12px); } 
+}
+
+#iv-modal-content, .iv-visa-content {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: var(--modal-radius);
+    box-shadow: var(--modal-shadow);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    width: 440px;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: ivSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ivSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* =========================================
+   2. TYPOGRAPHY & LAYOUT
+   ========================================= */
+h3 {
+    margin-top: 0;
+    color: var(--modal-text-main);
+    border-bottom: 2px solid var(--modal-border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+}
+
+/* Scrollable Form Container */
+.iv-modal-form {
+    text-align: left;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 8px; /* Space for scrollbar */
+}
+
+/* Input Fields */
+.iv-input-group { margin-bottom: 16px; }
+
+.iv-input-group label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--modal-text-sub);
+}
+
+.iv-input-group input, 
+.iv-input-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--modal-border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box; /* Crucial for sizing */
+    transition: var(--modal-transition);
+    background-color: #f8fafc;
+    color: var(--modal-text-main);
+}
+
+.iv-input-group input:focus, 
+.iv-input-group select:focus {
+    border-color: #6366f1;
+    outline: none;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* =========================================
+   3. BUTTONS (MODERN STYLE)
+   ========================================= */
+
+/* Default Hotel Buttons (List) */
+.iv-modal-options button.btn-default {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0;
+    background: #ffffff;
+    border: 1px solid var(--modal-border);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--modal-text-main);
+    border-radius: 8px;
+    transition: var(--modal-transition);
+    text-align: center;
+    box-shadow: var(--modal-shadow-sm);
+}
+
+.iv-modal-options button.btn-default:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+/* Action Buttons (Save / Cancel) */
+.iv-action-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--modal-border);
+}
+
+button.btn-save {
+    background: var(--modal-primary); 
+    color: white; 
+    flex: 1; 
+    border: none; 
+    padding: 12px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 700;
+    font-size: 13.5px;
+    font-family: inherit;
+    transition: var(--modal-transition);
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+}
+button.btn-save:hover { 
+    background: var(--modal-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+}
+button.btn-save:active {
+    transform: scale(0.98);
+}
+
+button.btn-cancel {
+    background-color: #f1f5f9; 
+    color: var(--modal-text-sub); 
+    flex: 1; 
+    border: 1px solid var(--modal-border); 
+    padding: 12px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600;
+    font-size: 13.5px;
+    font-family: inherit;
+    transition: var(--modal-transition);
+}
+button.btn-cancel:hover { 
+    background-color: #e2e8f0; 
+    color: var(--modal-text-main);
+}
+
+/* Add New Hotel Button (Green) */
+button.btn-add-new {
+    width: 100%;
+    background: var(--modal-success);
+    color: white;
+    font-weight: 700;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    transition: var(--modal-transition);
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+}
+button.btn-add-new:hover { 
+    background: var(--modal-success-hover); 
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+button.btn-add-new:active { transform: scale(0.98); }
+
+
+/* =========================================
+   4. CUSTOM SAVED ITEMS (YELLOW)
+   ========================================= */
+.custom-hotel-wrapper {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+button.btn-custom {
+    background-color: #fffbeb; /* Light elegant Warm Yellow */
+    border: 1px solid #fde68a;
+    color: #92400e;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    padding-right: 48px; /* Space for delete X */
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-family: inherit;
+    transition: var(--modal-transition);
+    box-shadow: var(--modal-shadow-sm);
+}
+
+button.btn-custom:hover { 
+    background-color: #fef3c7; 
+    border-color: #fcd34d;
+}
+
+/* Delete (X) Button */
+.btn-delete-custom {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
+    text-align: center;
+    color: var(--modal-danger);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    transition: var(--modal-transition);
+    border: 1px solid #fee2e2;
+}
+
+.btn-delete-custom:hover {
+    background: var(--modal-danger);
+    color: white;
+    box-shadow: 0 2px 4px rgba(239,68,68,0.25);
+    border-color: var(--modal-danger);
+}
+
+/* =========================================
+   5. VISA & EMAIL MODAL SPECIFICS
+   ========================================= */
+.iv-email-section { margin-bottom: 25px; text-align: left; }
+.iv-email-section label { font-weight: 600; font-size: 12.5px; color: var(--modal-text-sub); margin-bottom: 8px; display: block; }
+.iv-email-input { 
+    width: 100%; 
+    padding: 12px 14px; 
+    border: 1px solid var(--modal-border); 
+    border-radius: 8px; 
+    font-size: 14px; 
+    font-family: inherit;
+    background-color: #f8fafc;
+    transition: var(--modal-transition);
+}
+.iv-email-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+.iv-warning {
+    color: var(--modal-danger); 
+    font-size: 12px; 
+    font-weight: 600; 
+    margin-top: 8px; 
+    display: block;
+}
+
+.iv-visa-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+
+.iv-visa-btn {
+    padding: 14px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer;
+    font-weight: 700; 
+    font-size: 12.5px; 
+    font-family: inherit;
+    transition: var(--modal-transition);
+    color: white; 
+    text-transform: uppercase; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    letter-spacing: 0.2px;
+}
+.iv-visa-btn:hover { 
+    filter: brightness(1.08);
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+}
+.iv-visa-btn:active { transform: scale(0.96); box-shadow: none; }
+
+/* Visa Button Colors */
+.btn-tourist { background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); grid-column: span 2; }
+.btn-double { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); grid-column: span 2; }
+.btn-med-pat { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.btn-med-att { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+.btn-other { background-color: #64748b; grid-column: span 2; margin-top: 10px; }
+
+/* =========================================
+   6. FLOATING AUTOFILL WIDGET
+   ========================================= */
+.iv-floating-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 320px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--modal-radius);
+    padding: 18px;
+    z-index: 999999;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+    /* Beautiful gradient stroke */
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    animation: floatIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes floatIn {
+    from { transform: scale(0.9) translateY(20px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Glowing tricolor Indian flag border outline wrapper */
+.iv-floating-widget::before {
+    content: '';
+    position: absolute;
+    top: -3px; right: -3px; bottom: -3px; left: -3px;
+    z-index: -1;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+    box-shadow: 0 0 12px rgba(255, 153, 51, 0.2), 0 0 12px rgba(19, 136, 8, 0.15);
+}
+
+.iv-float-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--modal-border);
+}
+
+.iv-float-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--modal-text-main);
+    margin: 0;
+}
+
+.iv-float-temp-id {
+    font-size: 12px;
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border: 1px solid var(--modal-border);
+}
+
+.iv-float-temp-id span {
+    font-weight: 700;
+    color: var(--modal-danger);
+    letter-spacing: 0.5px;
+}
+
+.iv-float-copy-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #4f46e5;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+    transition: var(--modal-transition);
+}
+.iv-float-copy-btn:hover {
+    color: #3730a3;
+    text-decoration: underline;
+}
+
+.iv-float-toggle-row {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 2px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.iv-float-toggle-btn {
+    flex: 1;
+    padding: 6px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--modal-text-sub);
+    border-radius: 6px;
+    transition: var(--modal-transition);
+}
+
+.iv-float-toggle-btn.active {
+    background: #ffffff;
+    color: var(--modal-text-main);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.iv-float-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--modal-border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-family: inherit;
+    margin-bottom: 16px;
+    outline: none;
+    background-color: #ffffff;
+    color: var(--modal-text-main);
+    transition: var(--modal-transition);
+}
+.iv-float-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.iv-float-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.iv-float-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--modal-transition);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.iv-float-btn:hover { 
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.iv-float-btn:active {
+    transform: scale(0.97);
+}
+
+.iv-float-btn-fill { 
+    background: var(--modal-success); 
+}
+.iv-float-btn-fill:hover { 
+    background: var(--modal-success-hover);
+}
+
+.iv-float-btn-next { 
+    background: var(--modal-primary); 
+}
+.iv-float-btn-next:hover { 
+    background: var(--modal-primary-hover);
+}
+
+/* Hide widget during print */
+@media print {
+    .iv-floating-widget, 
+    #iv-float-widget-container, 
+    #iv-modal-backdrop, 
+    #iv-visa-modal,
+    .iv-visa-content {
+        display: none !important;
+    }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12.5l4.5 4.5L19 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <h1>Indian Visa Autofill Free</h1>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="openSidePanelBtn" title="Open side panel">⇲</button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div id="main-content" class="wrap">
+    <div class="toggle">
+      <div class="toggle-btn active" id="btn-bgd">BGD · PDF</div>
+      <div class="toggle-btn" id="btn-passport">Passport</div>
+    </div>
+
+    <div class="card">
+      <h2>New profile</h2>
+      <label class="file-drop">
+        <input type="file" id="fileUpload" accept="application/pdf,image/*">
+        <div class="fd-icon">⬆</div>
+        <div class="fd-text">Click to choose a PDF or image</div>
+        <div class="fd-name" id="fileName"></div>
+      </label>
+      <div class="hint" id="uploadHint"></div>
+      <div class="row">
+        <button class="btn green" id="extractBtn">Extract</button>
+        <button class="btn ghost" id="refineAiBtn" title="Re-run with your AI key">Refine&nbsp;·&nbsp;AI</button>
+      </div>
+
+      <div id="previewBox" class="hidden">
+        <div id="previewFields"></div>
+        <div class="row">
+          <button class="btn" id="savePreviewBtn">Save Profile</button>
+          <button class="btn ghost" id="discardPreviewBtn">Discard</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="statusMessage"></div>
+
+    <div class="card">
+      <h2>Saved profiles</h2>
+      <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search profiles..."></div>
+      <div id="profileList"></div>
+      <button class="btn" id="autofillButton" style="margin-top:8px;">Autofill Active Tab</button>
+    </div>
+
+    <div class="row" style="margin-bottom:8px;">
+      <button class="btn ghost sm" id="exportBtn">Export</button>
+      <button class="btn ghost sm" id="importBtn">Import</button>
+    </div>
+    <div class="btn-grid">
+      <button class="btn ghost sm" id="viewHiddenBtn">Hidden</button>
+      <button class="btn ghost sm" id="viewTempIdsBtn">Temp IDs</button>
+    </div>
+    <input type="file" id="importFileInput" accept="application/json" class="hidden">
+  </div>
+
+  <!-- HIDDEN PROFILES -->
+  <div id="hidden-view" class="wrap hidden">
+    <button class="btn ghost sm back-btn" id="backToMainBtn">← Back</button>
+    <div class="card"><h2>Hidden profiles</h2><div id="hiddenProfileList"></div></div>
+  </div>
+
+  <!-- TEMP IDS -->
+  <div id="temp-ids-view" class="wrap hidden">
+    <button class="btn ghost sm back-btn" id="backFromTempIdsBtn">← Back</button>
+    <div class="card"><h2>Temporary Application IDs</h2><div id="tempIdsList"></div></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settings-view" class="wrap hidden">
+    <button class="btn ghost sm back-btn" id="backFromSettingsBtn">← Back</button>
+    <div class="card">
+      <h2>AI extraction · optional</h2>
+      <label class="field-label">Provider</label>
+      <select id="aiProvider">
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="openai">OpenAI</option>
+      </select>
+      <label class="field-label">API key — stored locally, sent only to the provider</label>
+      <input type="password" id="aiApiKey" placeholder="sk-...">
+      <label class="field-label">Model — optional override</label>
+      <input type="text" id="aiModel" placeholder="e.g. claude-opus-4-8 / gpt-4o" style="margin-bottom:0;">
+    </div>
+    <div class="card">
+      <h2>Behaviour</h2>
+      <div class="switch-row">
+        <label>Show floating widget on the visa site</label>
+        <span class="switch"><input type="checkbox" id="showWidgetToggle"><span class="slider"></span></span>
+      </div>
+      <div class="switch-row">
+        <label>Auto-fill on page load (last profile)</label>
+        <span class="switch"><input type="checkbox" id="autoFillOnLoadToggle"><span class="slider"></span></span>
+      </div>
+    </div>
+    <button class="btn" id="saveSettingsBtn">Save Settings</button>
+  </div>
+
+  <script type="module" src="ui.js"></script>
+</body>
+</html>
